@@ -1,25 +1,25 @@
 import streamlit as st
 from datetime import datetime, timedelta
 
-# ---------------- PAGE SETTINGS ----------------
+
 st.set_page_config(
     page_title="Madras Meals - South Indian Food",
     layout="wide"
 )
 
-# ---------------- SESSION STATE ----------------
+
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 
 if "cart" not in st.session_state:
     st.session_state.cart = []
 
-# ---------------- ADD TO CART FUNCTION ----------------
+
 def add_to_cart(item, price):
     st.session_state.cart.append((item, price))
     st.success(f"✅ {item} added to cart")
 
-# ---------------- LOGIN PAGE ----------------
+
 def login_page():
     st.markdown("""
     <style>
@@ -108,7 +108,7 @@ def login_page():
             caption="Soft Idli"
         )
 
-# ---------------- DASHBOARD PAGE ----------------
+
 def dashboard_page():
     st.markdown("""
     <style>
@@ -196,7 +196,7 @@ def dashboard_page():
         st.session_state.logged_in = False
         st.session_state.cart = []
         st.rerun()
-# ---------------- MAIN ----------------
+
 if st.session_state.logged_in:
     dashboard_page()
 else:
